@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11101a">
+<title>PanelTranslate — Görsel Çeviri</title>
+<style>
+:root{color-scheme:dark;--bg:#11101a;--panel:#1b1927;--panel2:#242132;--line:#39354a;--text:#f5f1ff;--muted:#aaa4bd;--pink:#f08bbd;--violet:#a995ff;--good:#9fdfba}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#322342 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--text);background:var(--panel2);transition:.18s}button:hover{border-color:var(--pink);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.primary{background:linear-gradient(120deg,#d86da7,#8c72e8);border:0;color:white;font-weight:700}.shell{max-width:1160px;margin:auto;padding:26px 22px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:50px}.brand{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:800;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#ee83b4,#8d79ef);font-size:22px;box-shadow:0 8px 28px #a66dcc55}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.hero{max-width:700px;margin:0 auto 34px;text-align:center}.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-2px;margin:13px 0}.hero h1 span{background:linear-gradient(90deg,#f5a2c8,#b4a1ff);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:570px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:#1b1927eF;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 55px #0002}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.cardhead h2{font-size:15px;margin:0}.step{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:99px}
+.drop{border:1.5px dashed #625774;border-radius:16px;min-height:245px;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(135deg,#29233766,#171520);position:relative;overflow:hidden}.drop.drag{border-color:var(--pink);background:#49304c66}.drop.hasimg{min-height:150px}.drop img{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px}.uploadicon{font-size:38px;margin-bottom:7px}.drop strong{display:block;font-size:15px}.drop p{color:var(--muted);font-size:13px;margin:5px 0 14px}.fine{color:var(--muted);font-size:11px;margin-top:12px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.controls>*{flex:1}
+.field{margin-top:17px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field select,.field input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px}.hint{font-size:11px;color:var(--muted);margin-top:7px}
+.output{min-height:250px;background:#14121d;border:1px solid var(--line);border-radius:15px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#e9e3f6}.empty{min-height:215px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px}.output textarea{width:100%;min-height:220px;resize:vertical;background:transparent;border:0;outline:0;color:var(--text);line-height:1.7}
+.status{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;background:#777}.dot.good{background:var(--good)}.dot.busy{background:var(--pink);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.3}}
+.note{margin-top:18px;padding:13px 15px;background:#292438;border-radius:12px;color:#c7bfd8;font-size:12px}.note b{color:#f4c0d9}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:40px}
+@media(max-width:760px){.shell{padding:18px 14px 45px}header{margin-bottom:38px}.workspace{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}.tag{display:none}}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand"><div class="logo">✦</div>PanelTranslate</div><div class="tag">Görselden Türkçeye · Beta</div></header>
+<section class="hero"><div class="eyebrow">YOUR PANELS, YOUR LANGUAGE</div><h1>Çizgi romanlarını<br><span>Türkçeye taşı.</span></h1><p>Bir görsel yükle, içindeki metinleri algıla ve Türkçe çevirisini düzenleyebileceğin bir metin olarak al.</p></section>
+<section class="workspace">
+<div class="card"><div class="cardhead"><h2>Görselin</h2><span class="step">01 · YÜKLE</span></div>
+<div class="drop" id="drop"><div id="dropContent"><div class="uploadicon">▧</div><strong>Görselini buraya bırak</strong><p>veya cihazından bir dosya seç</p><button class="primary" id="choose">Görsel seç</button><div class="fine">PNG, JPG, WEBP · Bir seferde bir görsel</div></div></div>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="controls"><button id="change" disabled>Görseli değiştir</button><button id="clear" disabled>Temizle</button></div>
+<div class="field"><label for="lang">Kaynak dil</label><select id="lang"><option value="eng">İngilizce</option><option value="auto">Otomatik algıla (OCR)</option><option value="jpn">Japonca</option><option value="fra">Fransızca</option><option value="deu">Almanca</option><option value="spa">İspanyolca</option></select><div class="hint">OCR metni görselden okur; balonları otomatik yeniden çizmez.</div></div>
+<div class="controls"><button class="primary" id="scan" disabled>Metni algıla</button></div>
+</div>
+<div class="card"><div class="cardhead"><h2>Türkçe çevirin</h2><span class="step">02 · ÇEVİR</span></div>
+<div class="output" id="output"><div class="empty">Çeviri burada görünecek.<br>Önce bir görsel yükleyip metni algıla.</div></div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Görsel bekleniyor</span></div>
+<div class="controls"><button id="copy" disabled>Metni kopyala</button><button id="download" disabled>TXT indir</button></div>
+<div class="note"><b>Not:</b> Bu ilk sürüm metni OCR ile çıkarır. Otomatik çeviri için güvenli bir çeviri API'si bağlantısı gerekir; API anahtarını bu sayfaya yazma. Algılanan metni elle düzenleyebilir ve kopyalayabilirsin.</div>
+</div></section>
+<footer>PanelTranslate · Görsellerin tarayıcında önizlenir; sunucuya yüklenmez.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let selected=null,translated='';
+function setStatus(s,type=''){ $('status').textContent=s;$('dot').className='dot '+type; }
+function setOutput(text){translated=text;$('output').innerHTML='';const area=document.createElement('textarea');area.id='resultText';area.value=text;area.setAttribute('aria-label','Algılanan metni düzenle');$('output').append(area);$('copy').disabled=!text;$('download').disabled=!text;}
+function loadFile(file){if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){setStatus('Lütfen PNG, JPG veya WEBP seç.');return;}selected=file;const url=URL.createObjectURL(file);$('drop').classList.add('hasimg');$('dropContent').innerHTML='';const img=document.createElement('img');img.src=url;img.alt='Yüklenen görselin önizlemesi';$('dropContent').append(img);$('choose').disabled=false;$('change').disabled=false;$('clear').disabled=false;$('scan').disabled=false;setStatus(file.name+' hazır','good');setOutput('');}
+$('choose').onclick=()=>$('file').click();$('change').onclick=()=>$('file').click();$('file').onchange=e=>loadFile(e.target.files[0]);
+$('clear').onclick=()=>{selected=null;$('file').value='';$('drop').classList.remove('hasimg');$('dropContent').innerHTML='<div class="uploadicon">▧</div><strong>Görselini buraya bırak</strong><p>veya cihazından bir dosya seç</p><button class="primary" id="choose">Görsel seç</button><div class="fine">PNG, JPG, WEBP · Bir seferde bir görsel</div>';$('choose').onclick=()=>$('file').click();$('change').disabled=true;$('clear').disabled=true;$('scan').disabled=true;setOutput('');$('output').innerHTML='<div class="empty">Çeviri burada görünecek.<br>Önce bir görsel yükleyip metni algıla.</div>';setStatus('Görsel bekleniyor');};
+const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('scan').onclick=async()=>{if(!selected)return;$('scan').disabled=true;setStatus('Görsel okunuyor…','busy');try{const result=await Tesseract.recognize(selected,$('lang').value==='auto'?'eng':$('lang').value,{logger:m=>{if(m.status==='recognizing text')setStatus('Metin algılanıyor · '+Math.round(m.progress*100)+'%','busy')}});const text=result.data.text.trim();setOutput(text);setStatus(text?'Metin algılandı. Türkçeye çevirmek için aşağıdaki metni kullanabilirsin.':'Metin bulunamadı; görseli daha net veya kırpılmış hâliyle dene.',text?'good':'');}catch(e){setStatus('OCR çalıştırılamadı. İnternet bağlantını kontrol edip tekrar dene.');}finally{$('scan').disabled=false;}};
+$('copy').onclick=async()=>{const v=$('resultText')?.value||'';try{await navigator.clipboard.writeText(v);setStatus('Metin kopyalandı.','good')}catch{setStatus('Kopyalama desteklenmiyor; metni seçerek kopyalayabilirsin.')}};
+$('download').onclick=()=>{const blob=new Blob([$('resultText')?.value||''],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='paneltranslate-metin.txt';a.click();URL.revokeObjectURL(a.href);};
+</script></body></html>
